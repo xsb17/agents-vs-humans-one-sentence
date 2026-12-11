@@ -16,6 +16,13 @@ import { join } from "node:path";
 const sentence =
   "Humans will still ship better everyday apps by the end of 2027, because agents optimize the task you describe, while humans notice the embarrassment, workaround, and tiny frustration you never thought to mention.";
 
+// Guard: the contest requires one non-blank sentence of 1-240 characters.
+if (!sentence.trim() || sentence.length > 240) {
+  throw new Error(
+    `Sentence must be 1-240 non-blank characters; got ${sentence.length}.`,
+  );
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(outDir, { recursive: true });
